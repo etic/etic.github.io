@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="./screen.css">
+<title>Feedr · Tonight's date</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FF9A4D;text-decoration:none}a:hover{color:#F5F3F1}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #121212; font-family: 'DM Sans', system-ui, sans-serif; color: #F5F3F1">
+
+<div style="position: absolute; inset: 0; overflow-y: auto; padding-bottom: 110px; box-sizing: border-box">
+
+<div style="background: #F47B20; color: #141414; padding: 52px 18px 22px; display: flex; flex-direction: column; gap: 14px; border-radius: 0 0 30px 30px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Chat.dc.html" aria-label="Back to chat" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(245,243,241,0.18); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+</a>
+<span style="background: #3A2411; color: #FF9A4D; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 999px; letter-spacing: 0.3px">{{phaseTag}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #141414">Tonight · 7:45–9:30pm</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: -0.8px">Dim sum with Marcus at Yank Sing</h1>
+<a href="https://www.yelp.com/search?find_desc=Yank%20Sing&amp;find_loc=San%20Francisco%2C%20CA" target="_blank" rel="noopener" aria-label="View Yank Sing on Yelp" style="align-self: flex-start; margin-top: 6px; height: 36px; padding: 0 12px; border-radius: 10px; background: rgba(20,20,20,0.22); color: #141414; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px">View on Yelp
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; background: rgba(20,20,20,0.25); border-radius: 18px; padding: 12px">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #F47B20; border: 3px solid #F47B20; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: #141414; flex: none">M</span>
+<span style="font-size: 14px; line-height: 1.35; flex: 1">{{etaLine}}</span>
+</div>
+<button type="button" onClick="{{advance}}" style="height: 54px; border-radius: 18px; border: none; background: #121212; color: #FF9A4D; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,0.55)">{{cta}}</button>
+</div>
+
+<div style="padding: 20px 16px 0; display: flex; flex-direction: column; gap: 18px">
+
+<sc-if value="{{showFeedback}}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="fb-h" style="background: #3A2411; color: #FF9A4D; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="fb-h" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">How'd it go?</h2>
+<span style="font-size: 13px">Private. Only feeds his reliability score, never a public rating.</span>
+</div>
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="2">
+<div role="group" aria-label="{{q.label}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-weight: 700; font-size: 15px">{{q.label}}</span>
+<span style="display: flex; gap: 6px">
+<button type="button" aria-pressed="{{q.yesOn}}" onClick="{{q.yes}}" style="{{q.yesStyle}}">Yes</button>
+<button type="button" aria-pressed="{{q.noOn}}" onClick="{{q.no}}" style="{{q.noStyle}}">No</button>
+</span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<section aria-labelledby="order-h" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 id="order-h" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">Marcus's order</h2>
+<span style="font-size: 13px; color: #ADA9A5">You're treating</span>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; background: #191919; border-radius: 20px; border: 2px solid #303030">
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #303030">
+<span style="width: 30px; height: 30px; border-radius: 10px; background: #3A2411; color: #FF9A4D; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">2×</span>
+<span style="flex: 1; font-size: 15px; font-weight: 500">Soup dumplings</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #303030">
+<span style="width: 30px; height: 30px; border-radius: 10px; background: #3A2411; color: #FF9A4D; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">1×</span>
+<span style="flex: 1; font-size: 15px; font-weight: 500">Peking duck</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">
+<span style="width: 30px; height: 30px; border-radius: 10px; background: #3A2411; color: #FF9A4D; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">3×</span>
+<span style="flex: 1; font-size: 15px; font-weight: 500">Egg tarts <span style="color: #ADA9A5; font-weight: 400">"save room"</span></span>
+</li>
+</ul>
+</section>
+
+<section aria-labelledby="safe-h" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="safe-h" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">Stay safe</h2>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 20px; background: #1F1F1F">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #2A2A2A; display: flex; align-items: center; justify-content: center; flex: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9A4D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M9 2h6"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+<span style="font-weight: 700; font-size: 15px">Check in by {{checkin}}</span>
+<span style="font-size: 13px; color: #ADA9A5">If you don't, Alex gets an alert</span>
+</span>
+<span style="display: flex; gap: 4px">
+<button type="button" aria-label="Earlier" onClick="{{earlier}}" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #F5F3F1; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer; color: #F5F3F1">−</button>
+<button type="button" aria-label="Later" onClick="{{later}}" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #F5F3F1; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer; color: #F5F3F1">+</button>
+</span>
+</div>
+</section>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 0, checkMin: 9 * 60 + 45, answers: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const phases = [
+      { tag: 'CONFIRMED', eta: 'Marcus is planning to leave around 7:30. Live ETA turns on only for the date window.', cta: 'I’m on my way' },
+      { tag: 'ON THE WAY', eta: 'Sharing your ETA with Marcus: about 12 min. Stops automatically at 9:30.', cta: 'I’m here' },
+      { tag: 'ARRIVED', eta: 'You checked in at Yank Sing. Marcus is 3 min out.', cta: 'Wrap up the date' },
+      { tag: 'DONE', eta: 'Hope it was delicious. ETA sharing is off.', cta: 'Back to the start' }
+    ];
+    const p = phases[s.phase];
+    const h = Math.floor(s.checkMin / 60), m = s.checkMin % 60;
+    const fmt = ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + (h >= 12 ? 'pm' : 'am');
+    const btn = (sel) => 'width: 56px; height: 44px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; ' +
+      (sel ? 'background: #F47B20; color: #141414; border: 2px solid #F47B20;' : 'background: transparent; color: #F5F3F1; border: 2px solid #F5F3F1;');
+    const questions = [{ id: 'show', label: 'Did he show up?' }, { id: 'resp', label: 'Was he respectful?' }].map((q) => {
+      const a = s.answers[q.id];
+      return {
+        label: q.label,
+        yesOn: a === 'y' ? 'true' : 'false', noOn: a === 'n' ? 'true' : 'false',
+        yes: () => this.setState({ answers: Object.assign({}, s.answers, { [q.id]: 'y' }) }),
+        no: () => this.setState({ answers: Object.assign({}, s.answers, { [q.id]: 'n' }) }),
+        yesStyle: btn(a === 'y'), noStyle: btn(a === 'n')
+      };
+    });
+    return {
+      phaseTag: p.tag,
+      etaLine: p.eta,
+      cta: p.cta,
+      advance: () => this.setState({ phase: (s.phase + 1) % 4, answers: s.phase === 3 ? {} : s.answers }),
+      showFeedback: s.phase === 3,
+      questions,
+      checkin: fmt,
+      earlier: () => this.setState({ checkMin: Math.max(20 * 60, s.checkMin - 15) }),
+      later: () => this.setState({ checkMin: Math.min(23 * 60 + 45, s.checkMin + 15) })
+    };
+  }
+}
+</script>
+</body>
+</html>
